@@ -37,6 +37,7 @@ and this project adheres to [Conventional Commits](https://conventionalcommits.o
   - The search index bundle provides it as an OSGi service (`SearchIndexServiceImpl`). Results are the same as the direct calls give: the index is looked up by transaction code or name, and the search uses TS_RANK
   - New feature `com.cloudempiere.searchindex.api.feature` with only the API bundle; `com.cloudempiere.searchindex.feature` includes it
   - Callers look the service up with `Service.locator().locate(ISearchIndexService.class).getService()` and must handle null
+  - `isIndexPopulated` tells "no match" from "index not built yet" (CLD-2899)
 
 ### Changed
 
