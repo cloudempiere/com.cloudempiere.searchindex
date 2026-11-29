@@ -32,6 +32,12 @@ and this project adheres to [Conventional Commits](https://conventionalcommits.o
 
 ### Added
 
+- New bundle `com.cloudempiere.searchindex.api` with the search contract `ISearchIndexService` and its result `SearchHit` (CLD-2898, [ADR-012](docs/adr/adr-012-search-index-api-bundle.md))
+  - Lets other plugins (REST, GraphQL) search without depending on this plugin's classes, so they can start when it is not installed
+  - The search index bundle provides it as an OSGi service (`SearchIndexServiceImpl`). Results are the same as the direct calls give: the index is looked up by transaction code or name, and the search uses TS_RANK
+  - New feature `com.cloudempiere.searchindex.api.feature` with only the API bundle; `com.cloudempiere.searchindex.feature` includes it
+  - Callers look the service up with `Service.locator().locate(ISearchIndexService.class).getService()` and must handle null
+
 ### Changed
 
 ### Fixed

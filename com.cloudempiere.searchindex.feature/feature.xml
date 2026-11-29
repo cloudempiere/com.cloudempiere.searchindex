@@ -19,6 +19,10 @@
       GNU General Public License, version 2
    </license>
 
+   <includes
+         id="com.cloudempiere.searchindex.api.feature"
+         version="0.0.0"/>
+
    <requires>
       <import plugin="org.adempiere.base" version="14.0.0" match="compatible"/>
       <import plugin="org.adempiere.plugin.utils" version="14.0.0" match="compatible"/>

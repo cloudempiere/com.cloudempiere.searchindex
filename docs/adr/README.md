@@ -31,7 +31,8 @@ We use the [MADR 3.0 format](https://adr.github.io/madr/) (Markdown Architectura
 | ADR | Title | Status | Date | Description |
 |-----|-------|--------|------|-------------|
 | [ADR-004](./adr-004-rest-api-odata-integration.md) | REST API OData Integration Architecture | **⚠️ Partially Superseded** | 2025-12-13 | Integrates search index with REST API via OData `searchindex()` filter function (superseded by ADR-008) |
-| [ADR-008](./adr-008-search-service-layer.md) | Search Service Layer Architecture | **Proposed** | 2025-12-18 | Service layer with caching, security, and OSGi best practices (supersedes ADR-004) |
+| [ADR-008](./adr-008-search-service-layer.md) | Search Service Layer Architecture | **⚠️ Partially Superseded** | 2025-12-18 | Service layer with caching, security, and OSGi best practices (supersedes ADR-004); never built, contract and lookup replaced by ADR-012 |
+| [ADR-012](./adr-012-search-index-api-bundle.md) | Search Index API Bundle | **Accepted** | 2026-11-29 | `ISearchIndexService` in its own bundle `com.cloudempiere.searchindex.api`, so REST and GraphQL start without the search index plugin |
 
 ### Security & Data Integrity
 
@@ -76,6 +77,7 @@ ADR-007: Technology Selection (PostgreSQL FTS vs Elasticsearch)
     │               ├─→ ADR-004: REST API OData Integration (current)
     │               │       │
     │               │       └─→ ADR-008: Service Layer ← supersedes ADR-004
+    │               │               └─→ ADR-012: Search Index API Bundle ← supersedes ADR-008 (contract, lookup)
     │               │               │
     │               │               ├─→ ADR-001: Transaction Isolation
     │               │               └─→ ADR-002: SQL Injection Prevention

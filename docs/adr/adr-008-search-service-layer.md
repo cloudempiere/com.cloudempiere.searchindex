@@ -1,8 +1,8 @@
 # ADR-008: Search Service Layer Architecture
 
-**Status:** Implemented
+**Status:** ⚠️ Partially Superseded by [ADR-012](./adr-012-search-index-api-bundle.md)
 **Date:** 2025-12-18
-**Implementation Date:** 2025-12-18
+**Implementation Date:** none. On 2026-11-29 no `ISearchIndexService` existed in the code; see ADR-012.
 **Author:** Development Team (validated by idempiere-osgi-expert, idempiere-architecture-expert)
 **Deciders:** Architecture Team, Security Team
 

@@ -14,6 +14,7 @@ Export-Package: com.cloudempiere.searchindex.indexprovider;version="14.0.0",
  com.cloudempiere.searchindex.util;version="14.0.0"
 Bundle-ActivationPolicy: lazy
 Automatic-Module-Name: com.cloudempiere.searchindex
-Import-Package: org.osgi.framework;version="[1.10.0,2.0.0)",
+Import-Package: com.cloudempiere.searchindex.api;version="[14.0.0,15.0.0)",
+ org.osgi.framework;version="[1.10.0,2.0.0)",
  org.osgi.service.component.annotations;version="1.5.1",
  org.osgi.service.event;version="1.4.1"

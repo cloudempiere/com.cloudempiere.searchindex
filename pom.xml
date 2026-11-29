@@ -16,6 +16,7 @@
   <name>CloudEmpiere Search Index - Reactor Build</name>
 
   <modules>
+    <module>com.cloudempiere.searchindex.api</module>
     <module>com.cloudempiere.searchindex</module>
     <module>com.cloudempiere.searchindex.ui</module>
     <!-- Test module requires Eclipse IDE or special target platform with org.idempiere.test -->
@@ -27,6 +28,7 @@
          filesystem into the iDempiereCLDE repo.
          See com.cloudempiere.graphql/docs/testing/INTEGRATION-TESTS-NOT-IN-CI.md -->
     <module>com.cloudempiere.searchindex.test</module>
+    <module>com.cloudempiere.searchindex.api.feature</module>
     <module>com.cloudempiere.searchindex.feature</module>
     <module>com.cloudempiere.searchindex.p2</module>
   </modules>
