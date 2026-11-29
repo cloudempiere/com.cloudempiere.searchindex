@@ -91,6 +91,7 @@ Option 1.
   - `searchByTransactionCode(ctx, transactionCode, query, advanced, trxName)`
   - `searchByIndexName(ctx, searchIndexName, query, advanced, trxName)`
   - Both return `List<SearchHit>`, never null. The list is empty when the index does not exist or has no provider.
+  - `isIndexPopulated(ctx, transactionCode, trxName)`: whether the index holds any row for the tenant. GraphQL uses it to fall back to a LIKE search while an index is not built yet, as it did with the provider's own `isIndexPopulated` (added under CLD-2899, before the contract was first published, so the export stays `14.0.0`).
 - **Result** `SearchHit(tableId, recordId, rank, htmlHeadline)`, an immutable record. It has no label: `ISearchResult.getLabel()` queries the database for each result, and no consumer reads it.
 - **Implementation** `com.cloudempiere.searchindex.service.SearchIndexServiceImpl`, a DS component in the search index bundle, not exported. It does what the consumers do today: `MSearchIndex` lookup, `SearchIndexUtils.getSearchIndexProvider`, `SearchType.TS_RANK`.
 - **Lookup by consumers:** `Service.locator().locate(ISearchIndexService.class).getService()`, checked for null on each call. This works from classes that are not DS components, such as the Jersey-managed REST converters, so no ServiceTracker class is needed.

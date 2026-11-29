@@ -65,4 +65,16 @@ public interface ISearchIndexService {
 	 * @return the hits; empty when there is no active index with this name or it has no provider, never null
 	 */
 	List<SearchHit> searchByIndexName(Properties ctx, String searchIndexName, String query, boolean advanced, String trxName);
+
+	/**
+	 * Whether the index identified by its transaction code holds any row for the context's tenant
+	 * or the System tenant. A caller can use it to tell "no match" from "the index is not built yet"
+	 * and fall back to another search in the second case.
+	 *
+	 * @param ctx             context; its AD_Client_ID selects the tenant
+	 * @param transactionCode transaction code of the index
+	 * @param trxName         transaction, or null
+	 * @return true when the index exists, has a provider and holds at least one row
+	 */
+	boolean isIndexPopulated(Properties ctx, String transactionCode, String trxName);
 }

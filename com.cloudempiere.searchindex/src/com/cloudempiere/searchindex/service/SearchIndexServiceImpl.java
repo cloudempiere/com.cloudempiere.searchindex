@@ -61,6 +61,15 @@ public class SearchIndexServiceImpl implements ISearchIndexService {
 		return search(ctx, providerId, searchIndexName, query, advanced, trxName);
 	}
 
+	@Override
+	public boolean isIndexPopulated(Properties ctx, String transactionCode, String trxName) {
+		MSearchIndex searchIndex = MSearchIndex.get(ctx, transactionCode, trxName);
+		if (searchIndex == null || searchIndex.getAD_SearchIndexProvider_ID() <= 0)
+			return false;
+		ISearchIndexProvider provider = SearchIndexUtils.getSearchIndexProvider(ctx, searchIndex.getAD_SearchIndexProvider_ID(), null, trxName);
+		return provider != null && provider.isIndexPopulated(ctx, searchIndex.getSearchIndexName(), trxName);
+	}
+
 	private List<SearchHit> search(Properties ctx, int providerId, String searchIndexName, String query, boolean advanced, String trxName) {
 		if (providerId <= 0)
 			return Collections.emptyList();
