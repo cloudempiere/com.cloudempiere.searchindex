@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Search Index API
+Bundle-SymbolicName: com.cloudempiere.searchindex.api;singleton:=true
+Bundle-Version: 14.0.0.qualifier
+Bundle-Vendor: CloudEmpiere
+Bundle-RequiredExecutionEnvironment: JavaSE-17
+Require-Bundle: org.adempiere.base;bundle-version="[14.0.0,15.0.0)"
+Export-Package: com.cloudempiere.searchindex.api;version="14.0.0"
+Bundle-ActivationPolicy: lazy
+Automatic-Module-Name: com.cloudempiere.searchindex.api

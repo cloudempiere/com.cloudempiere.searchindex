@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feature
+      id="com.cloudempiere.searchindex.api.feature"
+      label="CloudEmpiere Search Index API"
+      version="14.0.0.qualifier"
+      provider-name="CloudEmpiere">
+
+   <description url="https://github.com/cloudempiere/com.cloudempiere.searchindex">
+      Search contract (ISearchIndexService) for plugins that search without depending on
+      the search index implementation. Install com.cloudempiere.searchindex.feature as well
+      to get search results.
+   </description>
+
+   <copyright url="https://cloudempiere.com">
+      Copyright (c) 2024-2026 CloudEmpiere
+   </copyright>
+
+   <license url="https://www.gnu.org/licenses/gpl-2.0.html">
+      GNU General Public License, version 2
+   </license>
+
+   <requires>
+      <import plugin="org.adempiere.base" version="14.0.0" match="compatible"/>
+   </requires>
+
+   <plugin
+         id="com.cloudempiere.searchindex.api"
+         download-size="0"
+         install-size="0"
+         version="0.0.0"
+         unpack="false"/>
+
+</feature>

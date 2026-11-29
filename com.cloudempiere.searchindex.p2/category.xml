@@ -3,5 +3,8 @@
    <feature id="com.cloudempiere.searchindex.feature">
       <category name="com.cloudempiere.searchindex"/>
    </feature>
+   <feature id="com.cloudempiere.searchindex.api.feature">
+      <category name="com.cloudempiere.searchindex"/>
+   </feature>
    <category-def name="com.cloudempiere.searchindex" label="CloudEmpiere Search Index"/>
 </site>
