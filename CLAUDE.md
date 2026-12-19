@@ -7,6 +7,19 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Run Maven through `mvn-locked.sh` (OPS-129)
+
+Builds and tests on one machine share a Maven repository. So where this repo's instructions say `mvn` or `./mvnw`, run this
+instead, from the same folder and with the same arguments:
+
+```bash
+<your iDempiereCLDE checkout>/scripts/mvn-locked.sh clean verify -DskipTests
+```
+
+Use `verify`, not `install`, except for a step that installs a parent POM. `mvn-locked.sh` ignores bundles installed in the
+shared repository, so name the core you compile against: see *Worktrees share one Maven repository* in iDempiereCLDE's
+`CLAUDE.md`. CI runs Maven directly, unchanged.
+
 ## Project Overview
 
 This is a Cloudempiere Search Index plugin for iDempiere ERP. It provides configurable full-text search capabilities with support for multiple search providers (PostgreSQL text search, Elasticsearch). The plugin consists of two Eclipse/OSGi bundles that integrate with the iDempiere platform.
